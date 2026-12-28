@@ -33,6 +33,9 @@ func (e *MockDynamoDB) PutItem(input *dynamodb.PutItemInput) (*dynamodb.PutItemO
 		x := e.dynaMock.PutItemExpect[0] //get first element of expectation
 
 		if x.table != nil {
+			if input == nil || input.TableName == nil {
+				return &dynamodb.PutItemOutput{}, fmt.Errorf("Expect table %s but no table name was provided", *x.table)
+			}
 			if *x.table != *input.TableName {
 				return &dynamodb.PutItemOutput{}, fmt.Errorf("Expect table %s but found table %s", *x.table, *input.TableName)
 			}
@@ -59,6 +62,9 @@ func (e *MockDynamoDB) PutItemWithContext(ctx aws.Context, input *dynamodb.PutIt
 		x := e.dynaMock.PutItemExpect[0] //get first element of expectation
 
 		if x.table != nil {
+			if input == nil || input.TableName == nil {
+				return &dynamodb.PutItemOutput{}, fmt.Errorf("Expect table %s but no table name was provided", *x.table)
+			}
 			if *x.table != *input.TableName {
 				return &dynamodb.PutItemOutput{}, fmt.Errorf("Expect table %s but found table %s", *x.table, *input.TableName)
 			}
